@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Marketing Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="login-screen" class="screen-overlay">
+    <form id="login-form" class="card auth-card">
+      <h1>Login</h1>
+      <div class="field-row">
+        <label for="login-username">Username</label>
+        <input id="login-username" name="username" autocomplete="username" required />
+      </div>
+      <div class="field-row">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+      </div>
+      <p id="login-error" class="error-text" hidden></p>
+      <button type="submit">Log In</button>
+    </form>
+  </section>
+
+  <section id="password-reset-screen" class="screen-overlay" hidden>
+    <form id="password-reset-form" class="card auth-card">
+      <h1>Create Your Personal Password</h1>
+      <div class="field-row">
+        <label for="new-password">New Password</label>
+        <input id="new-password" name="newPassword" type="password" required />
+      </div>
+      <div class="field-row">
+        <label for="confirm-password">Confirm Password</label>
+        <input id="confirm-password" name="confirmPassword" type="password" required />
+      </div>
+      <p id="password-reset-error" class="error-text" hidden></p>
+      <button type="submit">Save Password</button>
+    </form>
+  </section>
+
+  <main id="app-container" class="app" hidden>
+    <header class="app-header card">
+      <div class="header-top">
+        <div class="header-left-controls">
+          <button id="todo-btn" type="button" class="secondary-btn todo-header-btn">
+            <span>To-Do</span>
+            <span id="todo-badge" class="todo-badge" hidden>0</span>
+          </button>
+          <div id="todo-panel" class="todo-panel" hidden>
+            <div class="todo-panel-head">
+              <h3>To-Do</h3>
+              <p class="section-subtle">Today&apos;s action items.</p>
+            </div>
+            <div id="todo-list" class="todo-list"></div>
+          </div>
+        </div>
+        <div class="header-title-wrap">
+          <div class="brand-title-line">
+            <h1>Global Marketing Solutions</h1>
+            <span class="brand-beta-tag">BETA</span>
+          </div>
+          <p>Track customers, pipeline, and weekly commissions.</p>
+        </div>
+        <div class="header-controls">
+          <span id="current-user-label" class="user-label"></span>
+          <button id="logout-btn" type="button" class="danger-btn">Logout</button>
+          <div class="settings-menu">
+            <button id="settings-btn" type="button" class="secondary-btn">Settings</button>
+            <div id="settings-dropdown" class="settings-dropdown" hidden>
+              <button type="button" class="settings-item" data-settings-action="resources">Resources</button>
+              <button type="button" class="settings-item" data-settings-action="training">Training</button>
+              <button type="button" class="settings-item" data-settings-action="support">Support</button>
+              <button type="button" class="settings-item" data-settings-action="profile">Profile</button>
+              <button type="button" class="settings-item" data-settings-action="theme">Theme</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="metrics-panel" class="metrics-panel">
+        <div class="section-head">
+          <div>
+            <h2>Law Of Average</h2>
+            <p id="metrics-date-label" class="section-subtle"></p>
+          </div>
+          <div class="metrics-toolbar">
+            <button id="open-lead-modal-btn" type="button" class="secondary-btn">Add Lead</button>
+            <div class="field-row metrics-compare-field">
+              <label for="metrics-compare-select">Compare Day</label>
+              <select id="metrics-compare-select"></select>
+            </div>
+          </div>
+        </div>
+        <p id="metrics-status-label" class="section-subtle"></p>
+        <div id="metrics-grid" class="metrics-grid"></div>
+      </div>
+    </header>
+
+    <nav class="tab-nav card">
+      <button type="button" class="tab-btn is-active" data-view="home-view">Home</button>
+      <button type="button" class="tab-btn" data-view="pipeline-view">Pipeline</button>
+      <button type="button" class="tab-btn tab-btn-with-badge" data-view="followup-view">
+        <span>Follow Up</span>
+        <span id="followup-badge" class="todo-badge tab-badge" hidden>0</span>
+      </button>
+      <button type="button" class="tab-btn" data-view="calendar-view">Calendar</button>
+      <button type="button" class="tab-btn" data-view="weekly-view">Weekly Breakdown</button>
+      <button id="admin-tab-btn" type="button" class="tab-btn" data-view="admin-view" hidden>Admin</button>
+    </nav>
+
+    <section id="home-view" class="view-grid">
+      <section class="card home-snapshot-panel">
+        <div class="section-head">
+          <div>
+            <h2 id="trend-title">10-Day Trend</h2>
+          </div>
+          <div class="field-row metrics-compare-field">
+            <label for="trend-view-select">Trend View</label>
+            <select id="trend-view-select">
+              <option value="10day">10-Day Trend</option>
+              <option value="4week">4-Week Trend</option>
+            </select>
+          </div>
+        </div>
+        <p class="section-subtle">10-Day Trend is team-visible. Customer details remain rep-restricted.</p>
+        <p id="trend-mode-note" class="section-subtle" hidden></p>
+        <div class="trend-table-wrap">
+          <table class="trend-table">
+            <thead id="trend-table-head"></thead>
+            <tbody id="trend-table-body"></tbody>
+          </table>
+        </div>
+        <p class="trend-legend">
+          <span class="dpr-red">0-699</span> |
+          <span class="dpr-yellow">700-899</span> |
+          <span class="dpr-white trend-legend-light">900-1199</span> |
+          <span class="dpr-green">1200-1499</span> |
+          <span class="dpr-gold">1500-1999</span> |
+          <span class="dpr-black">2000+</span>
+        </p>
+      </section>
+      <section class="card live-ranking-panel">
+        <div class="section-head">
+          <div>
+            <h2>Live Ranking</h2>
+            <p class="section-subtle">View-only team standings based on live activity totals.</p>
+          </div>
+          <div class="field-row metrics-compare-field">
+            <label for="live-ranking-sort">Sort By</label>
+            <select id="live-ranking-sort">
+              <option value="sold">Sold</option>
+              <option value="contacts">Contacts</option>
+              <option value="addressChecks">Address Checks</option>
+              <option value="available">Available</option>
+              <option value="qrCode">QR Scans</option>
+            </select>
+          </div>
+        </div>
+        <div class="trend-table-wrap">
+          <table class="trend-table live-ranking-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Rep Name</th>
+                <th data-sort-key="contacts" class="ranking-sort-header">Contacts</th>
+                <th data-sort-key="addressChecks" class="ranking-sort-header">Address Checks</th>
+                <th data-sort-key="available" class="ranking-sort-header">Available</th>
+                <th data-sort-key="qrCode" class="ranking-sort-header">QR Scans</th>
+                <th data-sort-key="sold" class="ranking-sort-header">Sold</th>
+              </tr>
+            </thead>
+            <tbody id="live-ranking-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="resources-view" class="view-grid" hidden>
+      <section class="card resources-panel">
+        <div class="section-head resources-head">
+          <div>
+            <h2>Resources</h2>
+            <p class="section-subtle">Access team documents and planning tools.</p>
+          </div>
+          <button id="resources-back-btn" type="button" class="secondary-btn">Back</button>
+        </div>
+        <div class="resources-grid">
+          <button type="button" class="resource-card" data-resource-name="Training Binder">
+            <span class="resource-card-title">Training Binder</span>
+            <span class="resource-card-subtitle">Open onboarding and field-reference materials.</span>
+          </button>
+          <button type="button" class="resource-card" data-resource-name="Leader Binder">
+            <span class="resource-card-title">Leader Binder</span>
+            <span class="resource-card-subtitle">Open leadership resources and team management guides.</span>
+          </button>
+          <button type="button" class="resource-card" data-resource-name="6 Week Game Plan">
+            <span class="resource-card-title">6 Week Game Plan</span>
+            <span class="resource-card-subtitle">Open the current planning structure and weekly targets.</span>
+          </button>
+          <button type="button" class="resource-card" data-resource-name="Goal Sheets">
+            <span class="resource-card-title">Goal Sheets</span>
+            <span class="resource-card-subtitle">Open goal tracking sheets and production planning docs.</span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <section id="training-view" class="view-grid" hidden>
+      <section class="card resources-panel">
+        <div class="section-head resources-head">
+          <div>
+            <h2>Training</h2>
+            <p class="section-subtle">Core training material and development guides.</p>
+          </div>
+          <button id="training-back-btn" type="button" class="secondary-btn">Back</button>
+        </div>
+        <div class="resources-grid">
+          <button type="button" class="resource-card training-card" data-training-topic="4 Factors of Impulse">
+            <span class="resource-card-title">4 Factors of Impulse</span>
+            <span class="resource-card-subtitle">Open the impulse framework and field application notes.</span>
+          </button>
+          <button type="button" class="resource-card training-card" data-training-topic="5 Steps of the Conversation">
+            <span class="resource-card-title">5 Steps of the Conversation</span>
+            <span class="resource-card-subtitle">Open the conversation flow and coaching structure.</span>
+          </button>
+          <button type="button" class="resource-card training-card" data-training-topic="8 Great Working Habits">
+            <span class="resource-card-title">8 Great Working Habits</span>
+            <span class="resource-card-subtitle">Open the daily operating habits and performance standards.</span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <section id="training-detail-view" class="view-grid" hidden>
+      <section class="card resources-panel">
+        <div class="section-head resources-head">
+          <div>
+            <h2 id="training-detail-title">Training Topic</h2>
+            <p class="section-subtle">Placeholder detail content for this training topic.</p>
+          </div>
+          <button id="training-detail-back-btn" type="button" class="secondary-btn">Back</button>
+        </div>
+        <div class="training-detail-body">
+          <p id="training-detail-copy" class="section-subtle">
+            This training module is not connected yet. Add your PDF, guide, or embedded content here.
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <section id="support-view" class="view-grid" hidden>
+      <section class="card resources-panel">
+        <div class="section-head resources-head">
+          <div>
+            <h2>Support</h2>
+            <p class="section-subtle">Quick access to team and service contacts.</p>
+          </div>
+          <button id="support-back-btn" type="button" class="secondary-btn">Back</button>
+        </div>
+        <div id="support-list" class="support-list"></div>
+      </section>
+    </section>
+
+    <section id="profile-view" class="view-grid" hidden>
+      <section class="card resources-panel">
+        <div class="section-head resources-head">
+          <div>
+            <h2>Profile</h2>
+            <p class="section-subtle">Account, team, and performance details.</p>
+          </div>
+          <button id="profile-back-btn" type="button" class="secondary-btn">Back</button>
+        </div>
+        <div class="profile-grid">
+          <div class="profile-field-card">
+            <span class="profile-field-label">Username</span>
+            <strong id="profile-username" class="profile-field-value">-</strong>
+          </div>
+          <div class="profile-field-card profile-action-card">
+            <span class="profile-field-label">Change Password</span>
+            <button id="profile-change-password-btn" type="button">Change Password</button>
+          </div>
+          <div class="profile-field-card">
+            <span class="profile-field-label">Company Name</span>
+            <strong id="profile-company-name" class="profile-field-value">Global Marketing Solutions</strong>
+          </div>
+          <div class="profile-field-card">
+            <span class="profile-field-label">Team Name</span>
+            <strong id="profile-team-name" class="profile-field-value">Fiber Performance Team</strong>
+          </div>
+          <div class="profile-field-card">
+            <span class="profile-field-label">Total Completed Orders</span>
+            <strong id="profile-total-completed" class="profile-field-value">0</strong>
+          </div>
+          <div class="profile-field-card">
+            <span class="profile-field-label">Annual Income</span>
+            <strong id="profile-annual-income" class="profile-field-value">$0</strong>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="change-password-view" class="view-grid" hidden>
+      <section class="card resources-panel">
+        <div class="section-head resources-head">
+          <div>
+            <h2>Change Password</h2>
+            <p class="section-subtle">Update your account password securely.</p>
+          </div>
+          <button id="change-password-back-btn" type="button" class="secondary-btn">Back</button>
+        </div>
+        <form id="change-password-form" class="change-password-form" novalidate>
+          <div class="field-row">
+            <label for="change-password-current">Current Password</label>
+            <div class="password-input-wrap">
+              <input id="change-password-current" name="currentPassword" type="password" autocomplete="current-password" />
+              <button type="button" class="secondary-btn password-toggle-btn" data-target="change-password-current">Show</button>
+            </div>
+            <p id="change-password-current-error" class="error-text field-error" hidden></p>
+          </div>
+          <div class="field-row">
+            <label for="change-password-new-input">New Password</label>
+            <div class="password-input-wrap">
+              <input id="change-password-new-input" name="newPassword" type="password" autocomplete="new-password" />
+              <button type="button" class="secondary-btn password-toggle-btn" data-target="change-password-new-input">Show</button>
+            </div>
+            <p id="change-password-new-error" class="error-text field-error" hidden></p>
+          </div>
+          <div class="field-row">
+            <label for="change-password-confirm-input">Confirm New Password</label>
+            <div class="password-input-wrap">
+              <input id="change-password-confirm-input" name="confirmPassword" type="password" autocomplete="new-password" />
+              <button type="button" class="secondary-btn password-toggle-btn" data-target="change-password-confirm-input">Show</button>
+            </div>
+            <p id="change-password-confirm-error" class="error-text field-error" hidden></p>
+          </div>
+          <p id="change-password-success" class="success-text" hidden>Password updated successfully.</p>
+          <div class="change-password-actions">
+            <button id="change-password-cancel-btn" type="button" class="secondary-btn">Cancel</button>
+            <button type="submit">Save Password</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <section id="theme-view" class="view-grid" hidden>
+      <section class="card resources-panel">
+        <div class="section-head resources-head">
+          <div>
+            <h2>Theme</h2>
+            <p class="section-subtle">Choose the app color mode.</p>
+          </div>
+          <button id="theme-back-btn" type="button" class="secondary-btn">Back</button>
+        </div>
+        <div id="theme-options" class="theme-options-grid">
+          <button type="button" class="theme-option-card" data-theme-option="dark">
+            <span class="theme-option-title">Dark</span>
+            <span class="theme-option-subtitle">Current luxury performance look.</span>
+          </button>
+          <button type="button" class="theme-option-card" data-theme-option="white">
+            <span class="theme-option-title">White</span>
+            <span class="theme-option-subtitle">Clean light color mode with the same layout.</span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <section id="pipeline-view" class="view-grid" hidden>
+      <section class="card pipeline-panel">
+        <h2>Pipeline</h2>
+        <div id="pipeline-rep-filter-row" class="field-row">
+          <label for="pipeline-rep-filter">Salesperson Filter</label>
+          <select id="pipeline-rep-filter">
+            <option value="all">All Salespeople</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="pipeline-search">Search</label>
+          <input id="pipeline-search" placeholder="Customer name, address, or phone" />
+        </div>
+        <div id="pipeline-sections" class="pipeline-accordion"></div>
+      </section>
+      </section>
+
+    <section id="followup-view" class="view-grid" hidden>
+      <section class="card followup-panel">
+        <h2>Follow Up</h2>
+        <div class="followup-filters">
+            <div class="field-row">
+              <label for="followup-mode-filter">View</label>
+              <select id="followup-mode-filter">
+                <option value="today">Today</option>
+                <option value="tomorrow" selected>Tomorrow</option>
+                <option value="thisWeek">This Week</option>
+              </select>
+            </div>
+          <div class="field-row" id="followup-rep-filter-row">
+            <label for="followup-rep-filter">Salesperson Filter</label>
+            <select id="followup-rep-filter">
+              <option value="all">All reps</option>
+            </select>
+          </div>
+          </div>
+          <div id="followup-list" class="followup-list"></div>
+        </section>
+      </section>
+
+      <section id="calendar-view" class="view-grid" hidden>
+        <section class="card calendar-panel">
+          <h2>Calendar</h2>
+          <div class="calendar-controls">
+            <button id="calendar-prev-week" type="button">Previous Month</button>
+            <p id="calendar-week-label" class="calendar-week-label"></p>
+            <button id="calendar-next-week" type="button">Next Month</button>
+          </div>
+          <div id="calendar-week-grid" class="calendar-week-grid"></div>
+        </section>
+      </section>
+
+    <section id="weekly-view" class="view-grid" hidden>
+      <section class="card weekly-panel">
+        <h2>Weekly Breakdown</h2>
+        <div class="field-row">
+          <label for="breakdown-week-select">Install Week (Sun-Sat)</label>
+          <select id="breakdown-week-select"></select>
+        </div>
+        <div class="field-row" id="breakdown-scope-row" hidden>
+          <label for="breakdown-scope-select">Scope</label>
+          <select id="breakdown-scope-select"></select>
+        </div>
+        <p class="summary-line"><span>Pending</span><strong id="breakdown-pending-count">0</strong></p>
+        <p class="summary-line"><span>Installed</span><strong id="breakdown-installed-count">0</strong></p>
+        <p class="summary-line"><span>Rescheduled</span><strong id="breakdown-rescheduled-count">0</strong></p>
+        <p class="summary-line"><span>Canceled</span><strong id="breakdown-canceled-count">0</strong></p>
+        <p class="summary-line"><span>Commission</span><strong id="breakdown-commission">$0</strong></p>
+        <p class="summary-line"><span>Payout Date</span><strong id="breakdown-payout-date">-</strong></p>
+      </section>
+
+      <section class="card weekly-list-panel">
+        <h3>Pending In Selected Week</h3>
+        <ul id="weekly-pending-list" class="commission-sales-list"></ul>
+      </section>
+
+      <section class="card weekly-list-panel">
+        <h3>Installed In Selected Week</h3>
+        <ul id="weekly-installed-list" class="commission-sales-list"></ul>
+      </section>
+    </section>
+
+    <section id="admin-view" class="view-grid" hidden>
+      <section class="card admin-create-panel">
+        <h2>Create User</h2>
+        <form id="create-rep-form">
+          <div class="field-row">
+            <label for="rep-username">Username</label>
+            <input id="rep-username" name="username" required />
+          </div>
+          <div class="field-row">
+            <label for="rep-role">Role</label>
+            <select id="rep-role" name="role">
+              <option value="rep">Rep</option>
+              <option value="viewer">Viewer</option>
+            </select>
+          </div>
+            <div class="field-row">
+              <label for="rep-password">Temporary Password</label>
+              <input id="rep-password" name="password" type="password" required />
+            </div>
+            <div class="field-row">
+              <label for="rep-start-date">Start Date</label>
+              <input id="rep-start-date" name="startDate" type="date" />
+            </div>
+            <div class="field-row checkbox-row">
+              <label><input id="rep-active" name="active" type="checkbox" checked /> Active</label>
+            </div>
+          <p id="rep-create-message" class="error-text" hidden></p>
+          <button type="submit">Create Rep</button>
+        </form>
+        <hr />
+        <div class="admin-seed-actions">
+          <button id="seed-demo-btn" type="button">Seed Demo Data</button>
+          <button id="undo-demo-btn" type="button" class="danger-btn">Undo Demo Data</button>
+        </div>
+      </section>
+
+      <section class="card admin-list-panel">
+        <h2>Rep Management</h2>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Active</th>
+                <th>Must Change</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rep-list-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <section id="install-modal" class="screen-overlay" hidden>
+    <form id="install-modal-form" class="card auth-card">
+      <h2>Set Installation Details</h2>
+      <div class="field-row">
+        <label for="install-modal-date">Installation Date</label>
+        <input id="install-modal-date" name="installationDate" type="date" required />
+      </div>
+      <div class="field-row">
+        <label for="install-modal-time">Installation Time (optional)</label>
+        <input id="install-modal-time" name="installationTime" type="time" step="900" />
+      </div>
+      <p id="install-modal-error" class="error-text" hidden></p>
+      <div class="sale-actions">
+        <button type="submit">Save</button>
+        <button id="install-modal-cancel" type="button" class="danger-btn">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="followup-modal" class="screen-overlay" hidden>
+    <form id="followup-modal-form" class="card auth-card">
+      <h2>Add Follow Up</h2>
+      <div class="followup-phone-panel">
+        <p class="followup-phone-label">Customer Phone</p>
+        <div class="followup-phone-row">
+          <strong id="followup-customer-phone">-</strong>
+          <button id="copy-followup-phone" type="button" class="secondary-btn">Copy</button>
+        </div>
+      </div>
+      <div class="field-row">
+        <label for="followup-method">Method</label>
+        <select id="followup-method" name="method">
+          <option value="call">Phone Call</option>
+          <option value="text">Text</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <label for="followup-notes">Notes</label>
+        <textarea id="followup-notes" name="notes" rows="4" required></textarea>
+      </div>
+      <p id="followup-modal-error" class="error-text" hidden></p>
+      <div class="sale-actions">
+        <button type="submit">Save Follow Up</button>
+        <button id="followup-modal-cancel" type="button" class="danger-btn">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="reschedule-modal" class="screen-overlay" hidden>
+    <form id="reschedule-modal-form" class="card auth-card">
+      <h2>Reschedule Installation</h2>
+      <div class="field-row">
+        <label for="reschedule-modal-date">New Installation Date</label>
+        <input id="reschedule-modal-date" name="installationDate" type="date" required />
+      </div>
+      <div class="field-row">
+        <label for="reschedule-modal-time">New Installation Time</label>
+        <input id="reschedule-modal-time" name="installationTime" type="time" step="900" required />
+      </div>
+      <div class="field-row">
+        <label for="reschedule-modal-note">Notes / Reason (optional)</label>
+        <textarea id="reschedule-modal-note" name="rescheduleNote" rows="4"></textarea>
+      </div>
+      <p id="reschedule-modal-error" class="error-text" hidden></p>
+      <div class="sale-actions">
+        <button id="reschedule-modal-cancel" type="button" class="danger-btn">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="sale-modal" class="screen-overlay" hidden>
+    <form id="customer-form" class="card auth-card sale-modal-card">
+      <h2>Record Sale</h2>
+      <div class="field-row">
+        <label for="customer-name">Customer Name</label>
+        <input id="customer-name" name="customerName" required />
+      </div>
+      <div class="field-row">
+        <label for="customerAddress">Address</label>
+        <div class="input-with-icon">
+          <input id="customerAddress" name="address" required />
+          <span id="address-in-use-icon" class="in-use-icon" hidden>!</span>
+        </div>
+      </div>
+      <div class="field-row">
+        <label for="customerUnit">Apt / Unit (optional)</label>
+        <input id="customerUnit" name="unit" />
+        <p id="address-duplicate-message" class="error-text" hidden>This address/unit is already in use. Please regenerate customer info.</p>
+      </div>
+        <div class="field-row">
+          <label for="customer-phone">Phone</label>
+          <input id="customer-phone" name="phone" inputmode="numeric" maxlength="12" placeholder="000-000-0000" required />
+        </div>
+      <div class="field-row">
+        <label for="date-sold">Date Sold</label>
+        <input id="date-sold" name="dateSold" type="date" required />
+      </div>
+      <div class="field-row checkbox-row">
+        <label><input id="self-install" name="selfInstall" type="checkbox" /> Self Install</label>
+      </div>
+      <div id="installation-date-row" class="field-row">
+        <label for="installation-date">Installation Date</label>
+        <input id="installation-date" name="installationDate" type="date" />
+      </div>
+      <div id="self-install-method-row" class="field-row" hidden>
+        <label for="self-install-method">Self Install Fulfillment</label>
+        <select id="self-install-method" name="selfInstallMethod">
+          <option value="">Select fulfillment</option>
+          <option value="Same Day Pick Up">Same Day Pick Up</option>
+          <option value="1-3 Day Delivery">1-3 Day Delivery</option>
+        </select>
+      </div>
+      <div id="installation-time-row" class="field-row">
+        <label for="installation-time">Installation Time</label>
+        <input id="installation-time" name="installationTime" type="time" step="900" />
+      </div>
+      <div class="field-row">
+        <label for="salesperson">Salesperson</label>
+        <select id="salesperson" name="salespersonId" required></select>
+      </div>
+      <div class="sale-actions">
+        <button id="sale-modal-cancel" type="button" class="danger-btn">Cancel</button>
+        <button id="addCustomerBtn" type="submit">Save Sale</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="lead-modal" class="screen-overlay" hidden>
+    <form id="lead-form" class="card auth-card sale-modal-card">
+      <h2>Add Lead</h2>
+      <div class="field-row">
+        <label for="lead-customer-name">Customer Name</label>
+        <input id="lead-customer-name" name="customerName" required />
+      </div>
+      <div class="field-row">
+        <label for="lead-address">Address</label>
+        <input id="lead-address" name="address" required />
+      </div>
+      <div class="field-row">
+        <label for="lead-phone">Phone</label>
+        <input id="lead-phone" name="phone" inputmode="numeric" maxlength="12" placeholder="000-000-0000" required />
+      </div>
+      <div class="field-row">
+        <label for="lead-source">Lead Source</label>
+        <select id="lead-source" name="leadSource" required>
+          <option value="">Select source</option>
+          <option value="Receiving Flyers">Receiving Flyers</option>
+          <option value="Laying Down Lines">Laying Down Lines</option>
+          <option value="Flags Just Came Up">Flags Just Came Up</option>
+        </select>
+      </div>
+      <div class="field-row" id="lead-salesperson-row">
+        <label for="lead-salesperson">Salesperson</label>
+        <select id="lead-salesperson" name="salespersonId"></select>
+      </div>
+      <p id="lead-modal-error" class="error-text" hidden></p>
+      <div class="sale-actions">
+        <button id="lead-modal-cancel" type="button" class="danger-btn">Cancel</button>
+        <button id="lead-save-btn" type="submit">Save Lead</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="lead-detail-modal" class="screen-overlay" hidden>
+    <div class="card auth-card sale-modal-card">
+      <h2 id="lead-detail-title">Lead</h2>
+      <div class="followup-phone-panel">
+        <p class="followup-phone-label">Address</p>
+        <div class="followup-phone-row">
+          <strong id="lead-detail-address">-</strong>
+          <button id="copy-lead-address" type="button" class="secondary-btn">Copy</button>
+        </div>
+      </div>
+      <p id="lead-detail-source" class="sale-detail"></p>
+      <div id="lead-detail-phone-panel" class="followup-phone-panel" hidden>
+        <p class="followup-phone-label">Phone</p>
+        <div class="followup-phone-row">
+          <strong id="lead-detail-phone">-</strong>
+          <button id="copy-lead-phone" type="button" class="secondary-btn">Copy</button>
+        </div>
+      </div>
+      <div class="sale-actions">
+        <button id="lead-mark-checked" type="button" class="secondary-btn">Checked Address</button>
+        <button id="lead-mark-available" type="button">Available</button>
+        <button id="lead-detail-close" type="button" class="danger-btn">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
